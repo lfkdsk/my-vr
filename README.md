@@ -60,7 +60,7 @@ swift test
 swift build -c debug --product pro2-control
 ```
 
-GitHub Actions 在 Intel macOS Runner 上运行除 `DeskKitTests.RenderTests` 之外的测试并构建控制中心。那组测试依赖可用的 Metal 图形后端，建议在 Apple Silicon Mac 上运行完整的 `swift test`。
+GitHub Actions 在 Intel macOS Runner 上运行除 `DeskKitTests.RenderTests` 和 `PlayerKitTests.MediaTests` 之外的测试并构建控制中心。这两组测试依赖可用的图形和媒体后端，建议在 Apple Silicon Mac 上运行完整的 `swift test`。
 
 涉及 macOS 权限、USB HID 或显示模式的改动，应在真实眼镜上验证，并在提交说明中写清测试环境。仓库里的构建产物和本机权限状态不提交到 Git。
 

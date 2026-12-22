@@ -13,8 +13,8 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
       - name: Run tests
-        # The Intel-hosted runner has no usable Metal target for pixel tests.
-        # Full DeskKit rendering tests still run locally on Apple Silicon.
-        run: swift test --skip DeskKitTests.RenderTests
+        # The Intel-hosted runner has no usable graphics backend for pixel tests.
+        # Full DeskKit and PlayerKit media tests still run locally on Apple Silicon.
+        run: swift test --skip DeskKitTests.RenderTests --skip PlayerKitTests.MediaTests
       - name: Build control center
         run: swift build -c release --product pro2-control
