@@ -8,7 +8,7 @@ on:
 
 jobs:
   test-and-build:
-    runs-on: macos-14
+    runs-on: macos-13
     steps:
       - name: Check out
         uses: actions/checkout@v4
