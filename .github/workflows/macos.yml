@@ -12,10 +12,6 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v4
-      - name: Select Swift toolchain
-        uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "5.9"
       - name: Run tests
         run: swift test
       - name: Build control center
