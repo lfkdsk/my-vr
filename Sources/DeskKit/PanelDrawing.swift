@@ -44,7 +44,7 @@ public enum PanelDrawing {
 
     private static func text(_ ctx: CGContext, _ s: String, x: CGFloat, y: CGFloat, font: NSFont, color: CGColor, alignRight: Bool = false) {
         let line = CTLineCreateWithAttributedString(attributed(s, font, color))
-        let w = alignRight ? CTLineGetTypographicBounds(line, nil, nil, nil) : 0
+        let w: CGFloat = alignRight ? CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil)) : 0
         ctx.textPosition = CGPoint(x: x - w, y: y)
         CTLineDraw(line, ctx)
     }
@@ -127,7 +127,8 @@ public enum PanelDrawing {
         return image(s) { ctx in
             let line = CTLineCreateTruncatedLine(CTLineCreateWithAttributedString(attributed(message, .systemFont(ofSize: 18), dim)), Double(s.width - 40), .end, nil)
             guard let line else { return }
-            ctx.textPosition = CGPoint(x: (s.width - CTLineGetTypographicBounds(line, nil, nil, nil)) / 2, y: s.height / 2 - 6)
+            let textWidth = CGFloat(CTLineGetTypographicBounds(line, nil, nil, nil))
+            ctx.textPosition = CGPoint(x: (s.width - textWidth) / 2, y: s.height / 2 - 6)
             CTLineDraw(line, ctx)
         }
     }
